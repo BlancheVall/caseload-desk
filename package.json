@@ -8,7 +8,9 @@
     "start": "electron .",
     "selftest": "electron . --selftest",
     "dist": "electron-builder",
-    "bench": "electron . --bench"
+    "bench": "electron . --bench",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
   },
   "build": {
     "appId": "com.caseloaddesk.app",
@@ -24,22 +26,46 @@
       "!node_modules/pdf-parse/lib/pdf.js/v2.0.550/**"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "files": [
         "!node_modules/onnxruntime-node/bin/**/linux/**",
         "!node_modules/onnxruntime-node/bin/**/darwin/**",
         "!node_modules/onnxruntime-node/bin/**/win32/arm64/**"
-      ]
+      ],
+      "icon": "build/icon.png",
+      "signtoolOptions": {
+        "publisherName": "Caseload Desk"
+      }
     },
     "mac": {
-      "target": "dmg",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
       "extendInfo": {
         "NSMicrophoneUsageDescription": "Caseload Desk turns your check-in speech into notes."
       },
       "files": [
         "!node_modules/onnxruntime-node/bin/**/linux/**",
         "!node_modules/onnxruntime-node/bin/**/win32/**"
-      ]
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
     },
     "asarUnpack": [
       "node_modules/onnxruntime-node/**",
@@ -47,7 +73,22 @@
       "node_modules/@img/**"
     ],
     "directories": {
-      "output": "dist"
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "copyright": "Copyright © 2026 Caseload Desk",
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Caseload Desk",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Caseload-Desk-Setup-${version}.${ext}"
+    },
+    "dmg": {
+      "artifactName": "Caseload-Desk-${version}-${arch}.${ext}"
     }
   },
   "license": "UNLICENSED",
@@ -63,5 +104,6 @@
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0"
-  }
+  },
+  "author": "Caseload Desk"
 }
