@@ -33,8 +33,6 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 
 ## 1. 安装和打开
 
-> 这个仓库是**私有**的：要先让仓库主人在 GitHub 上邀请你的 GitHub 账号，你接受邀请后才能下载。
-
 ### Windows
 1. 打开 [Releases 页面](https://github.com/BlancheVall/caseload-desk/releases)，下载最新的 `Caseload-Desk-Setup-<版本>.exe`。
 2. 双击安装，可以自己选安装位置。装好后桌面和开始菜单都会出现 Caseload Desk 图标：黑底，白色的 C 字圆环，旁边一个红点。
@@ -47,7 +45,6 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 > 帮我安装这个 GitHub 项目：https://github.com/BlancheVall/caseload-desk
 
 Claude 会按照下面"给 AI 的安装指引"一节自动完成：检查电脑、下载代码、安装依赖、在你的 Mac 上打包并装进"应用程序"。整个过程大约 5–15 分钟。中间有几步需要你自己点一下：
-- 登录 GitHub（仓库是私有的，Claude 会打开浏览器让你登录）；
 - 如果电脑上没有开发工具，macOS 会弹窗问是否安装"命令行开发者工具"，点 **安装**；
 - 如果没有 Node.js，Claude 会请你下载安装（需要输入电脑密码，这一步只能你自己来）。
 
@@ -86,7 +83,7 @@ Mac 第一次使用时，系统可能会问：
 **Ground rules**
 - Do not use `sudo`. Do not turn off Gatekeeper (`spctl --master-disable`) or any other security setting.
 - Never type passwords, tokens or keys for the user. Sign-ins and admin-password prompts are done by the user.
-- The repository is **private**. Cloning needs the user to be signed in to GitHub with an account that has been invited to the repository.
+- The repository is public: cloning needs no sign-in.
 - The build takes several minutes. Run long commands with a long timeout (10 minutes) or in the background, and tell the user what is happening.
 
 **Steps**
@@ -95,7 +92,7 @@ Mac 第一次使用时，系统可能会问：
    git clone https://github.com/BlancheVall/caseload-desk.git ~/caseload-desk
    ```
    - If macOS says git needs the command line developer tools, run `xcode-select --install`, ask the user to click **Install** in the window that opens, wait until it finishes, then retry.
-   - If cloning fails with "Repository not found" or an authentication error: check `gh auth status`. If GitHub CLI is missing and Homebrew is present, `brew install gh`. Then run `gh auth login --web --git-protocol https` and let the user finish the sign-in in the browser; then `gh auth setup-git` and retry the clone. If it still says "not found", the user's GitHub account has not been invited (or has not accepted the invite): ask them to accept it at https://github.com/BlancheVall/caseload-desk/invitations, or to ask the repository owner for an invite.
+   - If cloning fails, check the network connection and retry. (If it says "Repository not found", check the URL is exactly https://github.com/BlancheVall/caseload-desk.)
 2. **Check the Mac.**
    ```bash
    cd ~/caseload-desk && bash scripts/install-mac.sh --check
@@ -596,7 +593,7 @@ $env:CASELOAD_TEST_DIR = "$env:TEMP\caseload-test"; npm run selftest
 ## 14. 更新记录
 
 **2026-12**
-- 上传到 GitHub（私有仓库）；README 加入 Windows 和 Mac 的安装方法，以及给 AI 的 Mac 安装指引；新增 Mac 一键安装脚本 `scripts/install-mac.sh`。
+- 上传到 GitHub（公开仓库）；README 加入 Windows 和 Mac 的安装方法，以及给 AI 的 Mac 安装指引；新增 Mac 一键安装脚本 `scripts/install-mac.sh`。
 - 小人可以拖动：拎起、晃动、松手下落、爬起；落点会记住；从高处摔下时卡片方框和左侧图标会同步晃一下；下落和爬起中也能再拎起；起身动作精简为 8 帧。修复了小人样式误把侧栏提醒红点隐藏的问题。
 - 小人换成粗线条小尺寸版素材。
 - 加入可选的小人 Pip（默认关闭）：8 种状态动画，跟随 check-in、Claude 处理、保存、报告和经费页变化；视频通话时自动隐藏。
