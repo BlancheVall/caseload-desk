@@ -102,21 +102,23 @@ function pipLift(e) {
   pipMoveTo(e.clientX, e.clientY);
   if (calm()) pipFrame('held'); else pipRun(PIP_SEQ.pickup, pipLoop);
 }
-/* A hard landing shakes the page once, all together: every box rocks by the same small angle in step,
-   and the sidebar icons (with the white block behind the current one) shift side to side on the same beat.
-   Starts the moment she lands; stronger from higher up. Only from a real height, never with reduced motion.
-   Added on top of each element's own movement. */
-const PIP_QUAKE_FROM = 220, PIP_BEAT = [[.16, 1], [.4, -.7], [.63, .42], [.84, -.16]];
+/* A hard landing shakes the page once, all together: every box and every sidebar icon drawing (with the white block
+   behind the current one, but not the button around it) rocks in step, same direction, same beat. Icons turn further than boxes, since they are small.
+   Only when she falls more than two thirds of the window's height; stronger the further she falls.
+   Starts the moment she lands, never with reduced motion. Added on top of each element's own movement. */
+const PIP_BEAT = [[.16, 1], [.4, -.7], [.63, .42], [.84, -.16]];
+const pipQuakeFrom = () => innerHeight * 2 / 3;
 function pipQuake(fall) {
-  if (fall < PIP_QUAKE_FROM || calm()) return 0;
-  const p = Math.min(1, (fall - PIP_QUAKE_FROM) / 400), deg = .35 + p * .55, px = 1.5 + p * 1.5;    // box angle and icon shift at full strength
-  const keys = f => [{ transform: f(0) }, ...PIP_BEAT.map(([offset, k]) => ({ transform: f(k), offset })), { transform: f(0) }];
+  const from = pipQuakeFrom();
+  if (fall < from || calm()) return 0;
+  const p = Math.min(1, (fall - from) / Math.max(1, innerHeight / 3)), box = .35 + p * .55, icon = 6 + p * 6;   // degrees
+  const keys = deg => [{ transform: 'rotate(0deg)' }, ...PIP_BEAT.map(([offset, k]) => ({ transform: `rotate(${(k * deg).toFixed(3)}deg)`, offset })), { transform: 'rotate(0deg)' }];
   const opts = { duration: 520, easing: 'ease-in-out', composite: 'add' };
   const seen = el => { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && b.width; };
   const boxes = [...document.querySelectorAll('#main .card, #main .tile')].filter(seen).slice(0, 60);
-  const icons = [...document.querySelectorAll('#nav button, #navFoot button, #navInd')].filter(seen);
-  boxes.forEach(el => el.animate(keys(k => `rotate(${(k * deg).toFixed(3)}deg)`), opts));
-  icons.forEach(el => el.animate(keys(k => `translateX(${(k * px).toFixed(2)}px)`), opts));
+  const icons = [...document.querySelectorAll('#nav button > svg, #navFoot button > svg, #navInd')].filter(seen);
+  boxes.forEach(el => el.animate(keys(box), opts));
+  icons.forEach(el => el.animate(keys(icon), opts));
   return boxes.length + icons.length;
 }
 function pipDrop() {

@@ -721,3 +721,5 @@ html.calm #pip,html.calm #pip img,html.calm .pip-say{animation:none!important;tr
 #pip.held{z-index:45}
 #pip.held img{cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18))}
 #pip.falling{z-index:45}
+/* sidebar icons stay on their own layer, so the landing shake does not leave them snapping back into place */
+#nav button > svg,#navFoot button > svg,#navInd{will-change:transform}
