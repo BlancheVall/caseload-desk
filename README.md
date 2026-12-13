@@ -14,7 +14,7 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 数据默认存在本机，也可以放进 OneDrive。
 
 **目录**
-1. [安装和打开](#1-安装和打开)
+1. [安装和打开](#1-安装和打开)（含 [给 AI 的安装指引](#给-ai-的安装指引macos)）
 2. [第一次使用](#2-第一次使用)
 3. [界面一览](#3-界面一览)
 4. [日常操作方法](#4-日常操作方法)
@@ -33,21 +33,91 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 
 ## 1. 安装和打开
 
-**普通用户（Windows）**
-1. 双击 `Caseload-Desk-Setup-0.1.0.exe`，可以自己选安装位置。
-2. 装好后桌面和开始菜单都会出现 Caseload Desk 图标：黑底，白色的 C 字圆环，旁边一个红点。
+> 这个仓库是**私有**的：要先让仓库主人在 GitHub 上邀请你的 GitHub 账号，你接受邀请后才能下载。
+
+### Windows
+1. 打开 [Releases 页面](https://github.com/BlancheVall/caseload-desk/releases)，下载最新的 `Caseload-Desk-Setup-<版本>.exe`。
+2. 双击安装，可以自己选安装位置。装好后桌面和开始菜单都会出现 Caseload Desk 图标：黑底，白色的 C 字圆环，旁边一个红点。
 3. 安装包目前还没有签名，第一次运行会弹出"Windows 已保护你的电脑"。点 **更多信息 → 仍要运行** 即可。签名后就不会再弹，见第 12 节。
 4. 卸载在 Windows 的"设置 → 应用 → 已安装的应用"里。卸载**不会删除数据**，重装后数据还在。
 
-**普通用户（Mac）**
-- Mac 版要在 Mac 上打包，方法见第 12 节。
-- 没签名的 Mac 版第一次打开会提示"无法验证开发者"。在 Finder 里右键 → 打开 即可。
+### Mac：让 Claude 帮你装（推荐）
+在 Mac 上打开 **Claude 桌面版的 Code 标签页**（或在终端里运行 Claude Code），对它说：
 
-**开发或试用（不安装）**
+> 帮我安装这个 GitHub 项目：https://github.com/BlancheVall/caseload-desk
+
+Claude 会按照下面"给 AI 的安装指引"一节自动完成：检查电脑、下载代码、安装依赖、在你的 Mac 上打包并装进"应用程序"。整个过程大约 5–15 分钟。中间有几步需要你自己点一下：
+- 登录 GitHub（仓库是私有的，Claude 会打开浏览器让你登录）；
+- 如果电脑上没有开发工具，macOS 会弹窗问是否安装"命令行开发者工具"，点 **安装**；
+- 如果没有 Node.js，Claude 会请你下载安装（需要输入电脑密码，这一步只能你自己来）。
+
+注意：普通的 Claude 聊天网页没法在你电脑上运行命令，一定要用 **Claude Code**（桌面版的 Code 标签页或终端）。
+
+### Mac：自己手动装
+1. 先装好 [Node.js](https://nodejs.org)（LTS 版，20 以上）和命令行开发者工具（终端里运行 `xcode-select --install`）。
+2. 在终端里运行：
+   ```bash
+   git clone https://github.com/BlancheVall/caseload-desk.git ~/caseload-desk
+   cd ~/caseload-desk
+   bash scripts/install-mac.sh
+   ```
+3. 脚本会在你的 Mac 上按你的芯片（Apple 芯片或 Intel）打包，签上本机可用的签名，装到 `~/Applications/Caseload Desk.app` 并打开。之后在启动台或聚焦搜索里找 "Caseload Desk" 就能打开。
+4. **更新**：`cd ~/caseload-desk && git pull && bash scripts/install-mac.sh`，数据会保留。
+5. **卸载**：删除 `~/Applications/Caseload Desk.app`。数据在 `~/Library/Application Support/Caseload Desk`，想彻底清除再删这个文件夹。
+
+Mac 第一次使用时，系统可能会问：
+- **麦克风**：用语音转文字时需要，点"允许"。
+- **自动化 / 辅助功能**：check-in 记录"当前前台窗口标题"需要。在"系统设置 → 隐私与安全性 → 辅助功能"（以及"自动化"）里给 Caseload Desk 打勾。不允许也能用，只是不记录窗口标题。
+
+### 开发或试用（不安装）
 - Windows：双击项目文件夹里的 `Start Caseload Desk.cmd`。
-- Mac：先装 Node.js，在项目文件夹里运行 `npm install`，再运行 `npm start`。
+- Mac：在项目文件夹里运行 `npm install`，再运行 `npm start`。
 
 同一台电脑只能开一个 Caseload Desk。再次打开时，只会把已经开着的窗口带到前面。
+
+---
+
+## 给 AI 的安装指引（macOS）
+
+*This section is written for an AI coding agent (Claude Code or similar) asked to "install this GitHub project" on a Mac. Follow it step by step. Speak to the user in their language.*
+
+**Goal:** `~/Applications/Caseload Desk.app` is installed, signed ad hoc, and opens. Everything is built locally from this repository by `scripts/install-mac.sh`; nothing is downloaded except npm packages and the Electron runtime.
+
+**Ground rules**
+- Do not use `sudo`. Do not turn off Gatekeeper (`spctl --master-disable`) or any other security setting.
+- Never type passwords, tokens or keys for the user. Sign-ins and admin-password prompts are done by the user.
+- The repository is **private**. Cloning needs the user to be signed in to GitHub with an account that has been invited to the repository.
+- The build takes several minutes. Run long commands with a long timeout (10 minutes) or in the background, and tell the user what is happening.
+
+**Steps**
+1. **Get the code.** If `~/caseload-desk` already exists and is this repository, run `git -C ~/caseload-desk pull`. Otherwise:
+   ```bash
+   git clone https://github.com/BlancheVall/caseload-desk.git ~/caseload-desk
+   ```
+   - If macOS says git needs the command line developer tools, run `xcode-select --install`, ask the user to click **Install** in the window that opens, wait until it finishes, then retry.
+   - If cloning fails with "Repository not found" or an authentication error: check `gh auth status`. If GitHub CLI is missing and Homebrew is present, `brew install gh`. Then run `gh auth login --web --git-protocol https` and let the user finish the sign-in in the browser; then `gh auth setup-git` and retry the clone. If it still says "not found", the user's GitHub account has not been invited (or has not accepted the invite): ask them to accept it at https://github.com/BlancheVall/caseload-desk/invitations, or to ask the repository owner for an invite.
+2. **Check the Mac.**
+   ```bash
+   cd ~/caseload-desk && bash scripts/install-mac.sh --check
+   ```
+   It prints `READY` (exit 0) or a `MISSING:` line (exit 2):
+   - `node` or `npm` or `node>=20`: if `brew` is installed, run `brew install node`. Otherwise ask the user to download and run the **LTS** installer from https://nodejs.org (it asks for their Mac password), then open a new shell and re-check.
+   - `xcode-command-line-tools`: run `xcode-select --install` and ask the user to click **Install**; wait for it to finish.
+   - `disk-space`: ask the user to free at least 2 GB.
+   Repeat until it prints `READY`.
+3. **Build and install.**
+   ```bash
+   cd ~/caseload-desk && bash scripts/install-mac.sh
+   ```
+   Success ends with a line starting `INSTALLED:` and the app opens. If `npm ci` fails the script retries with `npm install` by itself. If the build fails, read the error, fix the cause (usually a network problem or missing tools), and run the script again; it is safe to re-run.
+4. **Tell the user**, briefly:
+   - The app is in `~/Applications` and in Launchpad/Spotlight as "Caseload Desk".
+   - On first use macOS may ask for **Microphone** (voice to text) and **Accessibility/Automation** (recording the front window's title during a check-in), under System Settings → Privacy & Security. Both are optional.
+   - The app works without Claude; to use its Claude features they add an API key, or choose "Claude plan", in the app's Settings → Claude.
+   - All data stays on this Mac, in `~/Library/Application Support/Caseload Desk`.
+   - To update later: say "update Caseload Desk", which means `git -C ~/caseload-desk pull && bash ~/caseload-desk/scripts/install-mac.sh`.
+
+**Do not** run `npm run dist:mac` for a personal install: it builds signed DMGs for distribution and needs an Apple Developer certificate. `scripts/install-mac.sh` is the right path.
 
 ---
 
@@ -429,7 +499,7 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 
 ## 11. 已知限制
 
-- **还没验证的环境**：Mac 版、真实 OneDrive、真实麦克风、用真实 API key 调用 Claude、深色主题和大字号下每一页的显示。
+- **还没验证的环境**：Mac 版（包括 `scripts/install-mac.sh` 安装脚本，目前只做过语法检查，还没在真 Mac 上跑过）、真实 OneDrive、真实麦克风、用真实 API key 调用 Claude、深色主题和大字号下每一页的显示。
 - **还没签名**：Windows 和 Mac 第一次打开都会有安全提示。
 - **语音识别**：本机的英文模型对口音和专有名词不一定准，转出的文字要人工核对。
 - **数据文件放 OneDrive 时，不要两台电脑同时开着改。** 软件会检测冲突并让你选，但不会自动合并两边的改动。
@@ -445,7 +515,8 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 | 命令 | 结果 |
 |---|---|
 | `npm run dist:win` | Windows 安装包 `dist\Caseload-Desk-Setup-<版本>.exe`（只能在 Windows 上做） |
-| `npm run dist:mac` | Mac 安装包，Apple 芯片和 Intel 各一个 `.dmg`（只能在 Mac 上做） |
+| `npm run dist:mac` | Mac 正式发布用的安装包，Apple 芯片和 Intel 各一个 `.dmg`（只能在 Mac 上做，需要 Apple 开发者证书才能给别人用） |
+| `bash scripts/install-mac.sh` | 在这台 Mac 上打包并安装给自己用，不需要开发者证书（见第 1 节） |
 
 - 发新版前先改 `package.json` 里的 `version`。
 - 软件图标的源文件是 `build/icon.svg`，打包用的是 `build/icon.png`（1024×1024）。改图标时两个一起换。
@@ -489,6 +560,8 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 | `lib/selftest.js` | 自动自测 |
 | `lib/bench.js` | 性能测试 |
 | `build/` | 图标和 Mac 权限配置 |
+| `scripts/install-mac.sh` | Mac 一键打包安装脚本（`--check` 只检查不安装） |
+| `CLAUDE.md`、`AGENTS.md` | 给 AI 工具看的入口说明，指向本文的安装指引 |
 | `screenshots/preview/` | 各个界面的预览截图 |
 | `prototype/` | 早期界面设计稿 |
 
@@ -523,6 +596,7 @@ $env:CASELOAD_TEST_DIR = "$env:TEMP\caseload-test"; npm run selftest
 ## 14. 更新记录
 
 **2026-12**
+- 上传到 GitHub（私有仓库）；README 加入 Windows 和 Mac 的安装方法，以及给 AI 的 Mac 安装指引；新增 Mac 一键安装脚本 `scripts/install-mac.sh`。
 - 小人可以拖动：拎起、晃动、松手下落、爬起；落点会记住；从高处摔下时卡片方框和左侧图标会同步晃一下；下落和爬起中也能再拎起；起身动作精简为 8 帧。修复了小人样式误把侧栏提醒红点隐藏的问题。
 - 小人换成粗线条小尺寸版素材。
 - 加入可选的小人 Pip（默认关闭）：8 种状态动画，跟随 check-in、Claude 处理、保存、报告和经费页变化；视频通话时自动隐藏。
