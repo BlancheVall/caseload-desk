@@ -32,6 +32,7 @@ function pipState() {
   return 'idle';
 }
 function pipUpdate() {
+  document.documentElement.classList.toggle('pip-on', !!P().pip);     // boxes stay on their own layer while Pip is on, see pipQuake
   const st = pipState();
   if (pipAct && st && st !== 'sleep') return;                 // finish being carried or getting up first
   if (pipAct) pipStop();
