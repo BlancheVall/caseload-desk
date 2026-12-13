@@ -9,7 +9,7 @@ const PIP_BOX = 120, PIP_GRAB = [73, 20];         // square box for the drag dra
 const PIP_SEQ = {
   pickup: [['idle', 90], ['swing', 110], ['held', 100]],
   drag: [['held', 360], ['reach', 160], ['kick', 135], ['reach', 145], ['held', 270], ['swing', 180]],
-  getUp: [['land', 410], ['look', 230], ['push', 160], ['tuck', 160], ['kneel', 230], ['collect', 180], ['squat', 120], ['plant', 130], ['rise', 175], ['idle', 320]]
+  getUp: [['land', 410], ['look', 230], ['push', 190], ['kneel', 260], ['collect', 180], ['plant', 170], ['rise', 175], ['idle', 320]]
 };
 const pipEl = document.createElement('div');
 pipEl.id = 'pip'; pipEl.className = 'pip'; pipEl.setAttribute('aria-hidden', 'true');
@@ -96,10 +96,28 @@ function pipMoveTo(x, y) {
 }
 function pipLift(e) {
   pipAct = 'drag'; pipQuiet();
+  pipEl.style.transition = ''; pipEl.classList.remove('falling');          // caught in mid-air or while getting up
   pipEl.classList.add('held', 'square'); pipEl.classList.remove('hop');
   Object.values(PIP_SEQ).flat().forEach(([k]) => { new Image().src = `pip/drag/${k}.webp`; });
   pipMoveTo(e.clientX, e.clientY);
   if (calm()) pipFrame('held'); else pipRun(PIP_SEQ.pickup, pipLoop);
+}
+/* A hard landing shakes the page once, all together: every box rocks by the same small angle in step,
+   and the sidebar icons (with the white block behind the current one) shift side to side on the same beat.
+   Starts the moment she lands; stronger from higher up. Only from a real height, never with reduced motion.
+   Added on top of each element's own movement. */
+const PIP_QUAKE_FROM = 220, PIP_BEAT = [[.16, 1], [.4, -.7], [.63, .42], [.84, -.16]];
+function pipQuake(fall) {
+  if (fall < PIP_QUAKE_FROM || calm()) return 0;
+  const p = Math.min(1, (fall - PIP_QUAKE_FROM) / 400), deg = .35 + p * .55, px = 1.5 + p * 1.5;    // box angle and icon shift at full strength
+  const keys = f => [{ transform: f(0) }, ...PIP_BEAT.map(([offset, k]) => ({ transform: f(k), offset })), { transform: f(0) }];
+  const opts = { duration: 520, easing: 'ease-in-out', composite: 'add' };
+  const seen = el => { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && b.width; };
+  const boxes = [...document.querySelectorAll('#main .card, #main .tile')].filter(seen).slice(0, 60);
+  const icons = [...document.querySelectorAll('#nav button, #navFoot button, #navInd')].filter(seen);
+  boxes.forEach(el => el.animate(keys(k => `rotate(${(k * deg).toFixed(3)}deg)`), opts));
+  icons.forEach(el => el.animate(keys(k => `translateX(${(k * px).toFixed(2)}px)`), opts));
+  return boxes.length + icons.length;
 }
 function pipDrop() {
   /* she falls straight down: onto the bar or panel if she is above it, otherwise to the bottom of the window */
@@ -113,11 +131,13 @@ function pipDrop() {
     pipEl.style.transition = ''; pipEl.classList.remove('falling');
     pipEl.style.left = pipEl.style.top = ''; pipEl.style.bottom = s.bottom + 'px'; pipEl.style.right = s.right + 'px';
     const done = () => { pipStop(); pipSrc = ''; pipUpdate(); };
-    if (calm()) done(); else pipRun(PIP_SEQ.getUp, done);
+    if (calm()) return done();
+    pipQuake(fall);
+    pipRun(PIP_SEQ.getUp, done);
   };
   if (calm()) return land();
   pipAct = 'fall'; clearTimeout(pipTimer); pipFrame('held');
-  const ms = Math.round(Math.min(480, Math.max(85, Math.sqrt(fall) * 19)));
+  const ms = Math.round(Math.min(560, Math.max(100, Math.sqrt(fall) * 22)));
   pipTimer = setTimeout(() => {
     pipFrame('fall'); pipEl.classList.add('falling');
     pipEl.style.transition = `top ${ms}ms cubic-bezier(.55,0,1,.45)`;
@@ -126,7 +146,7 @@ function pipDrop() {
   }, 60);
 }
 pipImg.addEventListener('pointerdown', e => {
-  if (e.button !== 0 || U.locked || pipAct === 'fall') return;
+  if (e.button !== 0 || U.locked) return;
   e.preventDefault();
   pipHeld = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
   try { pipImg.setPointerCapture(e.pointerId); } catch { }
@@ -140,7 +160,7 @@ pipImg.addEventListener('pointermove', e => {
 const pipLetGo = e => {
   if (!pipHeld || e.pointerId !== pipHeld.id) return;
   const moved = pipHeld.moved; pipHeld = null;
-  if (moved) pipDrop(); else if (e.type === 'pointerup') pipHello();
+  if (moved) pipDrop(); else if (e.type === 'pointerup' && !pipAct) pipHello();
 };
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => pipImg.addEventListener(t, pipLetGo));
 
