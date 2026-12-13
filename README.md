@@ -475,7 +475,7 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 | `main.js` | 主进程：窗口、数据读写、锁屏、文件访问、Claude 调用、用量记录、设置 |
 | `preload.js` | 主进程和界面之间允许通信的接口白名单 |
 | `renderer/` | 界面：`index.html`、`app.js`、`pip.js`（小人）、`more.js`（最后加载，启动在这里），三个脚本共用全局变量；`styles.css` |
-| `renderer/pip/` | 小人的 8 个动画（WebP，256×384），`still/` 里是减少动画时用的静止图 |
+| `renderer/pip/` | 小人的 8 个动画（WebP，256×384，粗线条小尺寸版），`still/` 里是减少动画时用的静止图 |
 | `lib/ai.js` | 用 API key 调用 Claude |
 | `lib/cc.js` | 通过本机 Claude Code 调用（Claude plan 模式） |
 | `lib/selftest.js` | 自动自测 |
