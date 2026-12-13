@@ -59,10 +59,10 @@ let settingsLost = false;
 /* Preferences the person can change in Settings > General. Each one only takes the values listed. */
 const PREFS = {
   theme: ['system', 'light', 'dark'], textSize: ['small', 'normal', 'large', 'larger'], motion: ['system', 'less'],
-  startPage: ['auto', 'overview', 'clients', 'tasks', 'reports', 'funding', 'notes'], notify: [true, false], confirmEnd: [true, false],
+  startPage: ['auto', 'overview', 'clients', 'tasks', 'reports', 'funding', 'notes'], notify: [true, false], confirmEnd: [true, false], pip: [true, false],
   reportMonths: [3, 4, 5, 6, 7, 8, 9], docMonths: [6, 12, 18, 24], overPts: [5, 10, 15, 20, 25], underPts: [10, 15, 20, 25, 30]
 };
-const PREF_DEFAULT = { theme: 'system', textSize: 'normal', motion: 'system', startPage: 'auto', notify: true, confirmEnd: false, reportMonths: 6, docMonths: 12, overPts: 10, underPts: 20 };
+const PREF_DEFAULT = { theme: 'system', textSize: 'normal', motion: 'system', startPage: 'auto', notify: true, confirmEnd: false, pip: false, reportMonths: 6, docMonths: 12, overPts: 10, underPts: 20 };
 const ZOOM = { small: 0.9, normal: 1, large: 1.1, larger: 1.25 };
 const applyZoom = () => { if (win && !win.isDestroyed()) win.webContents.setZoomFactor(ZOOM[settings.prefs.textSize] || 1); };
 async function readSettings() {

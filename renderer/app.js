@@ -406,7 +406,8 @@ function vGeneral() {
     <section class="card"><div class="card-h"><h2>Appearance</h2></div><div class="opts">
       ${opt('Theme', 'Follow Windows switches between light and dark with your Windows setting.', segPref('theme', [['system', 'Follow Windows'], ['light', 'Light'], ['dark', 'Dark']]))}
       ${opt('Text size', 'Makes everything in the window larger or smaller.', segPref('textSize', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]))}
-      ${opt('Motion', 'Reduce turns off animations, for example if movement on screen is distracting or makes you feel unwell.', segPref('motion', [['system', 'Follow Windows'], ['less', 'Reduce']]))}</div></section>
+      ${opt('Motion', 'Reduce turns off animations, for example if movement on screen is distracting or makes you feel unwell.', segPref('motion', [['system', 'Follow Windows'], ['less', 'Reduce']]))}
+      ${opt('Pip', 'A small animated helper who stands on the check-in button and changes with what you are doing. She never shows participant details and hides during video calls.', tog('prefToggle', !!P().pip, 'Show Pip', 'pip'))}</div></section>
     <section class="card"><div class="card-h"><h2>Start-up and reminders</h2></div><div class="opts">
       ${opt('Open the app on', 'Automatic opens Participants once you have some, and Overview before that.', selPref('startPage', [['auto', 'Automatic'], ['overview', 'Overview'], ['clients', 'Participants'], ['tasks', 'Tasks'], ['reports', 'Reports'], ['funding', 'Funding'], ['notes', 'Case notes']], 'Open the app on'))}
       ${opt('Daily reminder', 'Once a day, a Windows notification says how many reminders are waiting.', tog('prefToggle', P().notify !== false, 'Daily reminder', 'notify'))}
@@ -469,6 +470,7 @@ function render() {
   const typed = [...m.querySelectorAll('input[type=password]')].map(i => [i.id, i.value]);
   m.innerHTML = ({ overview: vOverview, clients: vClients, tasks: vTasks, reports: vReports, funding: vFunding, notes: vNotes, settings: vSettings, usage: vSettings }[U.route] || vClients)();
   typed.forEach(([id, v]) => { const i = id && document.getElementById(id); if (i) i.value = v; });
+  pipUpdate();
 }
 async function setSet(patch) { const r = await call('settings:set', patch); Object.assign(SET, r); applyPrefs(); if ('apiKey' in patch && $('#sKey')) $('#sKey').value = ''; render(); return r; }
 function refresh() { const keep = ['#main', '#clist', '.det'].map(s => [s, $(s) && $(s).scrollTop]); render(); keep.forEach(([s, y]) => { if (y != null && $(s)) $(s).scrollTop = y; }); }
@@ -595,6 +597,7 @@ function renderDock() {
   const state = !live().length ? 'none' : U.session ? 'live' : U.picking ? 'pick' : 'idle';
   if (dockWas && dockWas !== state && state !== 'none' && dockWas !== 'none' && document.startViewTransition && !calm() && !document.hidden) { dockWas = state; const vt = document.startViewTransition(drawDock); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p.catch(() => {})); }
   else { dockWas = state; drawDock(); }
+  pipUpdate();
 }
 function drawDock() {
   clearInterval(tick);
@@ -653,6 +656,7 @@ document.addEventListener('keydown', e => {
 function renderCap() {
   const el = $('#cap'), s = U.session;
   el.classList.toggle('on', !!s && U.capOpen);
+  pipUpdate();
   if (!s) return;
   const canHear = SET.speech && SET.asr !== 'none';
   el.innerHTML = `<header><div class="spread"><h3>Live capture</h3><button data-act="capToggle" aria-label="Hide live capture" style="color:var(--muted)">${ic('x', 18)}</button></div>
@@ -874,7 +878,7 @@ const ACT = {
     const rec = { type: $('#nType').value, mins, text, date, bill, goals, billed: bill ? roundUp(mins) : 0, rate: rate(c) };
     if (editing) Object.assign(c.notes.find(n => n.id === editing), rec); else c.notes.push({ id: uid(), ...rec });
     const steps = editing ? [] : nextSteps(text);
-    forceClose(); changed(); toast(bill ? `Case note saved · ${money(roundUp(mins) / 60 * rate(c))} from ${first(c)}'s SC budget` : 'Case note saved · not billed');
+    forceClose(); changed(); pipSaved(); toast(bill ? `Case note saved · ${money(roundUp(mins) / 60 * rate(c))} from ${first(c)}'s SC budget` : 'Case note saved · not billed');
     if (steps.length) followups(c, steps); },
   closeAll,
   saveKey: async () => { const k = $('#sKey').value.trim(); if (!k) return toast('Paste the key first.'); const r = await setSet({ apiKey: k }); toast(r.keyKeptForSessionOnly ? 'This computer cannot encrypt the key, so it is kept only until you close the app.' : 'Key saved'); },

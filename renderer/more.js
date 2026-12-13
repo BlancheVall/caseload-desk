@@ -324,9 +324,9 @@ function lockNow() {
   U.locked = true; behind.forEach(s => { $(s).inert = true; });
   flush().then(() => call('lock:now')).catch(() => {});       // save first: the main process answers nothing but the passcode check while locked
   lockEl.innerHTML = `<form data-form="unlock"><div class="logo">C</div><h2>Caseload Desk is locked</h2><label class="field">Passcode<input name="pin" type="password" autocomplete="off"></label><button class="btn">Unlock</button><p class="hint" id="lockMsg" role="status"></p></form>`;
-  lockEl.classList.add('on'); setTimeout(() => { const i = lockEl.querySelector('input'); if (i) i.focus(); }, 60);
+  lockEl.classList.add('on'); pipUpdate(); setTimeout(() => { const i = lockEl.querySelector('input'); if (i) i.focus(); }, 60);
 }
-function unlock() { U.locked = false; behind.forEach(s => { $(s).inert = false; }); layers(); lockEl.classList.remove('on'); lockEl.innerHTML = ''; lastActive = Date.now(); }
+function unlock() { U.locked = false; behind.forEach(s => { $(s).inert = false; }); layers(); lockEl.classList.remove('on'); lockEl.innerHTML = ''; lastActive = Date.now(); pipUpdate(); }
 ['mousemove', 'mousedown', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
 setInterval(() => {
   if (SET.hasPin && SET.lockMins > 0 && Date.now() - lastActive > SET.lockMins * 60000) lockNow();      // a running check-in keeps timing behind the lock

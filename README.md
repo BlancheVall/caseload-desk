@@ -191,6 +191,27 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 - 左下角锁图标可以立即锁屏。
 - check-in 进行中锁屏，计时会继续。
 
+### 4.15 小人 Pip（可选装饰）
+- 默认关闭。在 Settings → General → Appearance 打开 **Pip** 开关后显示。
+- 她站在右下角 Start check-in 按钮的上边；live capture 面板打开时，站在面板上边。
+- 动作跟着软件当前在做的事变化：
+
+| 软件状态 | Pip 的动作 |
+|---|---|
+| 平时 | 抱着笔记本站着，偶尔眨眼、抖耳朵、翘尾巴 |
+| 选择参与者 | 翻开笔记本低头看，再抬头 |
+| check-in 进行中 | 戴耳麦，头顶有红点，边听边写 |
+| Claude 正在处理 | 头顶冒出三个点，飞快地写 |
+| case note 保存成功 | 闭眼微笑，比一个 OK 手势（播一次） |
+| 在 Progress reports 页，且有文件要催 | 举起带感叹号的便签 |
+| 在 Funding 页，且有预算异常 | 拿放大镜认真看 |
+| 锁屏 | 坐在地上抱着笔记本睡着 |
+
+- 点她一下会轻轻跳一下，并冒出一句很短的话，比如今天有几条提醒、有几份报告要催、有几项预算要看。**只说数量，不显示任何客户的名字或个案内容。**
+- **Video call 类型的 check-in 进行时她会自动隐藏**，以防你正在共享屏幕。
+- 不发出任何声音，不会出现在导出的 PDF、Word 或 CSV 里。
+- 打开"减少动画"时，她只显示静止的姿势。
+- 窗口太小时自动隐藏，不挡内容。
 ---
 
 ## 5. 设置说明
@@ -203,6 +224,7 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 | Appearance | 主题：跟随系统 / 浅色 / 深色 | 跟随系统 |
 | | 文字大小：小 / 正常 / 大 / 更大 | 正常 |
 | | 动画：跟随系统 / 少一点 | 跟随系统 |
+| | 小人 Pip：显示 / 不显示，见 4.15 | **不显示** |
 | Start-up and reminders | 打开时进入哪一页 | 自动 |
 | | 每日提醒通知 | 开 |
 | | 结束 check-in 前确认 | 关 |
@@ -353,14 +375,13 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 | # | 事项 | 说明 |
 |---|---|---|
 | 11 | 代码签名证书 | 正式发给别人用之前要买，见第 12 节 |
-| 12 | 常驻小人"小记" | 设定已经有了：Q 版插画风，quokka 耳朵和尾巴，奶油色开衫，珊瑚红点缀。还需要画师约稿或 AI 生成插图，拿到图后再接入软件 |
-| 13 | Claude 接入方式 | 建议正式使用时用 API key，订阅模式风险自担 |
+| 12 | Claude 接入方式 | 建议正式使用时用 API key，订阅模式风险自担 |
 
 ---
 
 ## 10. 上线前检查清单
 
-自动自测（71 项）已经覆盖了软件内部逻辑。下面这些要用真实电脑、真实账号和真实文件确认，做完一项就把 `[ ]` 改成 `[x]`。
+自动自测（72 项）已经覆盖了软件内部逻辑。下面这些要用真实电脑、真实账号和真实文件确认，做完一项就把 `[ ]` 改成 `[x]`。
 
 **测试时请用示例数据或虚构的测试客户，不要用真实客户资料。**
 
@@ -453,7 +474,8 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 |---|---|
 | `main.js` | 主进程：窗口、数据读写、锁屏、文件访问、Claude 调用、用量记录、设置 |
 | `preload.js` | 主进程和界面之间允许通信的接口白名单 |
-| `renderer/` | 界面：`index.html`、`app.js`、`more.js`（在 app.js 之后加载，共用全局变量）、`styles.css` |
+| `renderer/` | 界面：`index.html`、`app.js`、`pip.js`（小人）、`more.js`（最后加载，启动在这里），三个脚本共用全局变量；`styles.css` |
+| `renderer/pip/` | 小人的 8 个动画（WebP，256×384），`still/` 里是减少动画时用的静止图 |
 | `lib/ai.js` | 用 API key 调用 Claude |
 | `lib/cc.js` | 通过本机 Claude Code 调用（Claude plan 模式） |
 | `lib/selftest.js` | 自动自测 |
@@ -466,7 +488,7 @@ Caseload Desk 是给澳洲 NDIS **support coordinator（SC）** 用的桌面软�
 | 命令 | 作用 |
 |---|---|
 | `npm start` | 直接运行 |
-| `npm run selftest` | 71 项自动检查。需要先把环境变量 `CASELOAD_TEST_DIR` 设成一个空文件夹，只用临时数据，不碰真实数据 |
+| `npm run selftest` | 72 项自动检查。需要先把环境变量 `CASELOAD_TEST_DIR` 设成一个空文件夹，只用临时数据，不碰真实数据 |
 | `npm run bench` | 在 40 位和 300 位客户两种规模下给每个界面计时，同样需要 `CASELOAD_TEST_DIR` |
 
 在 PowerShell 里跑自测：
@@ -493,6 +515,7 @@ $env:CASELOAD_TEST_DIR = "$env:TEMP\caseload-test"; npm run selftest
 ## 14. 更新记录
 
 **2026-12**
+- 加入可选的小人 Pip（默认关闭）：8 种状态动画，跟随 check-in、Claude 处理、保存、报告和经费页变化；视频通话时自动隐藏。
 - 打包和上线准备：新软件图标、Windows 安装包（可选安装位置，卸载保留数据）、Mac 双架构和麦克风权限、预留签名配置、改用 git 管理版本。
 - 底栏 check-in 的两个下拉框改成软件自己画的深色菜单，支持键盘操作。
 - 设置页分成 General 和 Claude 两个标签，新增主题、文字大小、动画、启动页、提醒和规则阈值等偏好；用量直接显示在 Claude 页。
