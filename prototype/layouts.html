@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout options</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--good:#1B8259;--good-soft:#DDF1E8;--warn:#B36B00;--warn-soft:#FBEBCF;--crit:#C2362C;--crit-soft:#FADFDC}
+:root[data-l="1"]{--bg:#EDF1E8;--surface:#FBFCF8;--sunken:#E0E7DA;--ink:#1D2A22;--muted:#5F6E63;--line:#D8E0D2;--line2:#B9C6B4;--accent:#2F6B4F;--accent-ink:#fff;--accent-soft:#D6E7DA;--display:"Outfit",sans-serif;--body:"Outfit",sans-serif;--r:26px}
+:root[data-l="2"]{--bg:#FFFFFF;--surface:#FFFFFF;--sunken:#F4F4F1;--ink:#111;--muted:#6B6B68;--line:#E4E4E0;--line2:#BDBDB8;--accent:#111;--accent-ink:#fff;--accent-soft:#EDEDEA;--display:"Instrument Serif",serif;--body:"DM Sans",sans-serif;--r:6px}
+:root[data-l="3"]{--bg:#F1F2F6;--surface:#FFFFFF;--sunken:#E7E9F0;--ink:#141828;--muted:#636A7E;--line:#DEE1EA;--line2:#C3C8D6;--accent:#3346D3;--accent-ink:#fff;--accent-soft:#E3E6FB;--display:"Bricolage Grotesque",sans-serif;--body:"Hanken Grotesk",sans-serif;--r:14px}
+:root[data-l="4"]{--bg:#F5F3EE;--surface:#FFFFFF;--sunken:#EBE8E0;--ink:#15171C;--muted:#6A6D75;--line:#E2DFD6;--line2:#C6C2B6;--accent:#E4572E;--accent-ink:#fff;--accent-soft:#FBE3DA;--display:"Sora",sans-serif;--body:"Hanken Grotesk",sans-serif;--r:14px}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+svg{width:18px;height:18px;flex:none}
+.num{font-variant-numeric:tabular-nums}
+.mut{color:var(--muted)} .sm{font-size:13px} .b{font-weight:600}
+.card{background:var(--surface);border-radius:var(--r);padding:22px}
+.h{font:600 17px/1.2 var(--display);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.h small{font:500 13px var(--body);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;font-weight:600;font-size:14px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.s{padding:5px 11px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--sunken);color:var(--muted)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.crit{background:var(--crit-soft);color:var(--crit)} .chip.info{background:var(--accent-soft);color:var(--accent)}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 12.5px var(--body);background:var(--accent-soft);color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.grow{flex:1;min-width:0}
+.pips{display:flex;gap:4px}.pips i{width:16px;height:6px;border-radius:3px;background:var(--line2)}
+.pips i.ok{background:var(--good)}.pips i.req{background:var(--accent)}.pips i.miss,.pips i.old{background:var(--crit)}
+.fund{position:relative;height:8px;border-radius:5px;background:var(--sunken)}
+.fund i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--good)}
+.fund.over i{background:var(--crit)} .fund.under i{background:var(--warn)}
+.fund b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.ring{width:54px;height:54px;position:relative;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke:var(--sunken)}.ring circle.v{stroke:var(--accent);stroke-linecap:round}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 12.5px var(--body)}
+/* timeline */
+.hz{position:relative;padding-top:24px}
+.hzr{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;height:42px}
+.hzr .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hzr .dd{text-align:right;font-size:13px;color:var(--muted)}
+.tr{position:relative;height:100%}
+.tr i{position:absolute;top:50%}
+.pl{height:2px;margin-top:-1px;background:var(--line2)}
+.pp{height:12px;margin-top:-6px;border-radius:7px;background:var(--accent)}
+.pp.due{background:var(--warn)} .pp.later{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.dot{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);border:3px solid var(--surface)}
+.ov{position:absolute;left:150px;right:54px;top:0;bottom:0}
+.ov u{position:absolute;top:0;font-size:11.5px;color:var(--muted);text-decoration:none}
+.ov em{position:absolute;top:18px;bottom:0;width:2px;background:var(--crit);border-radius:2px}
+.ov em::before{content:"TODAY";position:absolute;top:-18px;left:-20px;font:700 11px var(--body);color:var(--crit);letter-spacing:.04em;font-style:normal}
+
+/* ---------- 1 Bento ---------- */
+.l1{height:100%;display:flex;flex-direction:column}
+.l1 .top{display:flex;align-items:center;padding:18px 40px;gap:24px}
+.l1 .brand{font:700 19px var(--display);display:flex;gap:10px;align-items:center}
+.l1 .brand i{width:26px;height:26px;border-radius:9px;background:var(--accent)}
+.l1 .tabs{margin:0 auto;display:flex;gap:4px;background:var(--surface);padding:5px;border-radius:99px}
+.l1 .tabs span{padding:8px 18px;border-radius:99px;font-weight:500;color:var(--muted)}
+.l1 .tabs span.on{background:var(--ink);color:var(--bg)}
+.l1 .bento{flex:1;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:212px 1fr 1fr;gap:16px;padding:4px 40px 28px;min-height:0}
+.l1 .hero{grid-column:span 5;display:flex;flex-direction:column;justify-content:space-between;background:transparent;padding:10px 4px}
+.l1 .hero h1{font:600 54px/1 var(--display);letter-spacing:-.03em;margin-top:8px}
+.l1 .timer{grid-column:span 3;background:#1F3B2D;color:#E8F0E6;display:flex;flex-direction:column;justify-content:space-between}
+.l1 .timer .t{font:600 56px/1 var(--display);letter-spacing:-.02em}
+.l1 .timer .btn{background:#CFE5A8;color:#1F3B2D;align-self:flex-start}
+.l1 .next{grid-column:span 4;background:var(--warn-soft);display:flex;flex-direction:column;justify-content:space-between}
+.l1 .next .big{font:600 64px/1 var(--display);letter-spacing:-.03em}
+.l1 .hzc{grid-column:span 8;grid-row:span 2}
+.l1 .side{grid-column:span 4;overflow:hidden}
+.l1 .hzr{height:46px}
+
+/* ---------- 2 Three-pane ---------- */
+.l2{height:100%;display:grid;grid-template-columns:68px 372px 1fr}
+.l2 .rail{background:var(--ink);color:#9a9a96;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0}
+.l2 .rail .lg{width:34px;height:34px;border-radius:9px;background:#fff;color:#111;display:grid;place-items:center;font:400 22px var(--display);margin-bottom:18px}
+.l2 .rail span{width:42px;height:42px;border-radius:10px;display:grid;place-items:center}
+.l2 .rail span.on{background:#2b2b2b;color:#fff}
+.l2 .list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.l2 .list header{padding:26px 22px 14px}
+.l2 .list h1{font:400 34px/1 var(--display)}
+.l2 .srch{margin-top:14px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:8px;background:var(--sunken);color:var(--muted)}
+.l2 .fl{display:flex;gap:6px;margin-top:12px}
+.l2 .fl span{padding:4px 11px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line2);color:var(--muted)}
+.l2 .fl span.on{background:var(--ink);color:#fff;box-shadow:none}
+.l2 .ci{display:flex;gap:12px;align-items:center;padding:13px 22px;border-top:1px solid var(--line)}
+.l2 .ci.on{background:var(--sunken);box-shadow:inset 3px 0 0 var(--ink)}
+.l2 .ci .av{color:var(--ink)}
+.l2 .det{padding:34px 44px;overflow:hidden;display:flex;flex-direction:column;gap:26px}
+.l2 .dh{display:flex;align-items:flex-end;gap:16px}
+.l2 .dh h1{font:400 60px/1 var(--display);letter-spacing:-.01em}
+.l2 .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.l2 .card{box-shadow:inset 0 0 0 1px var(--line)}
+.l2 .h{font:400 23px var(--display)}
+.l2 .big{font:400 52px/1 var(--display)}
+.l2 .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:14px;margin:0}
+.l2 .kv dt{color:var(--muted)} .l2 .kv dd{margin:0;text-align:right;font-weight:500}
+
+/* ---------- 3 Board ---------- */
+.l3{height:100%;display:grid;grid-template-columns:76px 1fr}
+.l3 .rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 0;border-right:1px solid var(--line)}
+.l3 .rail .lg{width:30px;height:30px;border-radius:9px;background:var(--accent);margin-bottom:20px}
+.l3 .rail span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.l3 .rail span.on{background:var(--surface);color:var(--accent);box-shadow:0 4px 14px -6px rgba(20,24,40,.25)}
+.l3 .main{padding:30px 34px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.l3 .hd{display:flex;align-items:flex-end;gap:18px}
+.l3 .hd h1{font:700 38px/1 var(--display);letter-spacing:-.025em}
+.l3 .stats{display:flex;gap:26px;margin-left:auto;margin-right:20px}
+.l3 .stats b{font:700 24px/1 var(--display);display:block}
+.l3 .board{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;min-height:0}
+.l3 .col{background:var(--sunken);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.l3 .ch{display:flex;align-items:center;gap:8px;padding:6px 8px;font:600 15px var(--display)}
+.l3 .ch i{width:9px;height:9px;border-radius:50%}
+.l3 .ch small{margin-left:auto;color:var(--muted);font:600 13px var(--body)}
+.l3 .kc{background:var(--surface);border-radius:13px;padding:14px;box-shadow:0 1px 2px rgba(20,24,40,.06);display:flex;flex-direction:column;gap:10px}
+.l3 .kc .top{display:flex;gap:10px;align-items:center}
+.l3 .dl{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.l3 .dl span{display:flex;gap:8px;align-items:center}
+.l3 .dl i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--good)}
+.l3 .dl i.miss,.l3 .dl i.old{background:var(--crit)} .l3 .dl i.req{background:var(--accent)}
+.l3 .dock{position:fixed;right:30px;bottom:26px;background:var(--ink);padding:8px;border-radius:16px}
+.l3 .dock .btn{background:#fff;color:var(--ink);border-radius:10px}
+
+/* ---------- 4 Daily brief ---------- */
+.l4{height:100%;display:grid;grid-template-columns:500px 1fr}
+.l4 .left{background:var(--ink);color:#F5F3EE;padding:40px 44px;display:flex;flex-direction:column}
+.l4 .brand{font:700 18px var(--display);display:flex;gap:10px;align-items:center}
+.l4 .brand i{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.l4 .date{margin-top:64px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9A9CA3;font-weight:600}
+.l4 .left h1{font:600 46px/1.05 var(--display);letter-spacing:-.03em;margin-top:8px}
+.l4 .clock{margin-top:56px;font:600 112px/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.l4 .pick{margin-top:22px;display:flex;gap:10px}
+.l4 .pick span{padding:10px 14px;border-radius:10px;border:1px solid #3A3D45;color:#C9CBD1;font-size:14px}
+.l4 .go{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:16px;background:var(--accent);color:#fff;font:600 17px var(--display)}
+.l4 .mini{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid #2C2F36;padding-top:22px}
+.l4 .mini b{font:600 30px/1 var(--display);display:block}
+.l4 .mini span{font-size:13px;color:#9A9CA3}
+.l4 .right{padding:34px 56px;overflow:hidden;display:flex;flex-direction:column;gap:22px}
+.l4 .tabs{display:flex;gap:26px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px}
+.l4 .tabs span.on{color:var(--ink);box-shadow:0 15px 0 -13px var(--accent)}
+.l4 .grp{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.l4 .grp b{background:var(--ink);color:#fff;border-radius:99px;padding:0 8px;font-size:12px;letter-spacing:0}
+.l4 .task{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:14px;padding:14px 18px;margin-bottom:8px}
+.l4 .task .cb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line2);flex:none}
+.l4 .task .btn{border-radius:10px}
+.l4 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const L=new URLSearchParams(location.search).get('l')||'1';document.documentElement.dataset.l=L;
+const I={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.500s5.900 1.900 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c1.900.700 3.100 2.400 3.500 5.200"/>',report:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',note:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.500h5"/>',search:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',play:'<path d="M7 5v14l12-7z" fill="currentColor"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const CL=[
+ {n:'Dawit Tesfaye',i:'DT',end:20,date:'1 Jan 2027',docs:[['ok','OT assessment'],['ok','Psychologist letter'],['req','Support worker summary']],used:96,el:95,left:'1.5 h',st:'due',f:'on'},
+ {n:'Amara Okafor',i:'AO',end:48,date:'29 Jan 2027',docs:[['old','OT assessment'],['miss','Psychologist letter'],['ok','Support worker summary']],used:82,el:87,left:'10.8 h',st:'due',f:'on'},
+ {n:'Tomasz Wieczorek',i:'TW',end:112,date:'3 Apr 2027',docs:[['ok','Physio report'],['miss','SIL provider report'],['ok','Behaviour plan review']],used:92,el:69,left:'7.7 h',st:'prep',f:'over'},
+ {n:'Lani Kealoha',i:'LK',end:160,date:'21 May 2027',docs:[['ok','Speech report'],['ok','OT assessment'],['ok','Support worker summary']],used:46,el:56,left:'26 h',st:'prep',f:'on'},
+ {n:'Priya Raman',i:'PR',end:205,date:'5 Jul 2027',docs:[['ok','Psychologist letter'],['miss','Support worker summary']],used:41,el:44,left:'21.3 h',st:'later',f:'on'},
+ {n:'Jack Nguyen-Hart',i:'JN',end:262,date:'31 Aug 2027',docs:[['ok','OT assessment'],['miss','Speech report'],['miss','Psychologist letter']],used:11,el:28,left:'64 h',st:'later',f:'on'},
+ {n:'Elsie Marlow',i:'EM',end:310,date:'18 Oct 2027',docs:[['ok','Physio report'],['ok','Support worker summary'],['ok','OT assessment']],used:15,el:15,left:'25.5 h',st:'later',f:'on'},
+ {n:'Sofia Marchetti',i:'SM',end:340,date:'17 Nov 2027',docs:[['ok','Behaviour plan review'],['ok','Psychologist letter']],used:5,el:7,left:'51.5 h',st:'later',f:'on'}];
+const CHASE=[['OT Functional Capacity Assessment','Amara Okafor','Northside OT Group','crit','Out of date'],['Psychologist support letter','Amara Okafor','Clear Mind Psychology','crit','Missing'],['SIL provider report','Tomasz Wieczorek','Larkspur Living','crit','Missing']];
+const NOTES=[['Tomasz Wieczorek','TW','Provider liaison','35 min','11 Dec'],['Dawit Tesfaye','DT','Phone call','25 min','10 Dec'],['Amara Okafor','AO','Video call','40 min','8 Dec']];
+const pips=c=>`<div class="pips">${c.docs.map(d=>`<i class="${d[0]}"></i>`).join('')}</div>`;
+const fund=c=>`<div class="fund ${c.f}"><i style="width:${c.used}%"></i><b style="left:${c.el}%"></b></div>`;
+const ring=p=>{const C=2*Math.PI*18;return `<div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><span>${Math.round(p*100)}%</span></div>`;};
+const x=o=>((o+30)/395*100).toFixed(1)+'%';
+const hz=()=>`<div class="hz">${CL.map(c=>`<div class="hzr"><span class="nm">${c.n}</span><span class="tr"><i class="pl" style="left:${x(Math.max(-30,c.end-365))};right:calc(100% - ${x(c.end)})"></i><i class="pp ${c.st}" style="left:${x(Math.max(-30,c.end-183))};right:calc(100% - ${x(c.end)})"></i><i class="dot" style="left:${x(c.end)}"></i></span><span class="dd num">${c.end} d</span></div>`).join('')}
+ <div class="ov">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'].map((m,i)=>`<u style="left:${x(20+i*30.4)}">${m}</u>`).join('')}<em style="left:${x(0)}"></em></div></div>`;
+const chase=(n=3)=>CHASE.slice(0,n).map(t=>`<div class="row"><div class="grow"><div class="b">${t[0]}</div><div class="sm mut">${t[1]} · ${t[2]}</div></div><span class="btn s">Request</span></div>`).join('');
+
+const V={
+1:()=>`<div class="l1"><div class="top"><div class="brand"><i></i>Caseload desk</div>
+  <div class="tabs"><span class="on">Overview</span><span>Participants</span><span>Progress reports</span><span>Case notes</span></div>${ic('search')}<span class="av">BA</span></div>
+ <div class="bento">
+  <div class="card hero"><div><div class="sm b mut" style="letter-spacing:.06em">SATURDAY 12 DECEMBER</div><h1>Good evening.</h1></div><p class="mut" style="max-width:36ch">4 progress reports are in preparation and 3 provider documents still need chasing.</p></div>
+  <div class="card timer"><div class="sm" style="opacity:.7">Check-in timer</div><div class="t num">00:00</div><span class="btn">${ic('play')}Start check-in</span></div>
+  <div class="card next"><div style="display:flex;justify-content:space-between"><div><div class="sm b" style="color:var(--warn)">NEXT REPORT DUE</div><div class="b" style="font-size:18px;margin-top:4px">Dawit Tesfaye</div></div>${ring(.67)}</div><div><span class="big num">20</span> <span class="b">days</span><div class="sm mut">Plan ends 1 Jan 2027 · 1 document requested</div></div></div>
+  <div class="card hzc"><div class="h">Plan horizon<small>Bar = 6-month report window · dot = plan end</small></div>${hz()}</div>
+  <div class="card side"><div class="h">To chase<small>3 documents</small></div>${chase()}</div>
+  <div class="card side"><div class="h">SC budgets<small>marker = plan time</small></div>${CL.slice(0,4).map(c=>`<div class="row" style="border:0;padding:7px 0"><span class="b" style="width:128px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.n}</span><div class="grow">${fund(c)}</div><span class="sm mut num" style="width:50px;text-align:right">${c.left}</span></div>`).join('')}</div>
+ </div></div>`,
+
+2:()=>{const a=CL[1];return `<div class="l2"><div class="rail"><div class="lg">C</div><span>${ic('home')}</span><span class="on">${ic('people')}</span><span>${ic('report')}</span><span>${ic('note')}</span></div>
+ <div class="list"><header><h1>Participants</h1><div class="srch">${ic('search')}Search by name or provider</div><div class="fl"><span class="on">All 8</span><span>In prep 4</span><span>Budget 1</span></div></header>
+  ${CL.map((c,i)=>`<div class="ci ${i===1?'on':''}"><span class="av">${c.i}</span><div class="grow"><div class="b">${c.n}</div><div class="sm mut num">Plan ends ${c.date}</div></div><div style="text-align:right">${pips(c)}<div class="sm mut num" style="margin-top:5px">${c.end} d</div></div></div>`).join('')}</div>
+ <div class="det"><div class="dh"><div><div class="sm mut num">Age 34 · NDIS 431 772 905 · Capital Guardians</div><h1>Amara Okafor</h1></div><span class="chip warn" style="margin-bottom:12px">Report due in 48 days</span>
+   <span style="margin-left:auto;display:flex;gap:10px;margin-bottom:8px"><span class="btn g">${ic('plus')}Case note</span><span class="btn">${ic('play')}Start check-in</span></span></div>
+  <div class="cols"><div style="display:flex;flex-direction:column;gap:26px">
+   <div class="card"><div class="h">Supports and report documents${ring(.33)}</div>
+    <div class="row"><div class="grow"><div class="b">Occupational therapy</div><div class="sm mut">Northside OT Group · Monthly</div></div><span class="chip crit">Out of date · 26 Oct 2025</span><span class="btn s">Request</span></div>
+    <div class="row"><div class="grow"><div class="b">Psychology</div><div class="sm mut">Clear Mind Psychology · Fortnightly</div></div><span class="chip crit">Missing</span><span class="btn s">Request</span></div>
+    <div class="row"><div class="grow"><div class="b">Support work</div><div class="sm mut">Kindred Community Care · Daily</div></div><span class="chip ok">Current · 15 Oct 2026</span></div></div>
+   <div class="card"><div class="h">Case notes<small>1 on file</small></div><div class="sm mut" style="margin-bottom:6px"><span class="chip">Video call</span> &nbsp;8 Dec 2026 · 40 min · $66.76</div>
+    <p>Video call with Amara and her mother (40 min).</p><p style="margin-top:8px">Discussed:<br>- Sleep has improved since the routine change in October.<br>- Amara wants to start a TAFE short course in Term 1.</p><p style="margin-top:8px">Next steps:<br>- Ask Northside OT for an updated Functional Capacity Assessment.</p></div></div>
+   <div style="display:flex;flex-direction:column;gap:26px">
+   <div class="card"><div class="h">Support coordination budget<span class="chip ok">On track</span></div><div class="big num">$1,085.00</div><div class="sm mut" style="margin:6px 0 18px">left of $6,008.40 · 10.8 h at $100.14/h</div>${fund(a)}
+    <dl class="kv num" style="margin-top:18px"><dt>Budget used</dt><dd>82% · 49.2 h</dd><dt>Plan elapsed (marker)</dt><dd>87%</dd></dl></div>
+   <div class="card"><div class="h">Plan</div><dl class="kv num"><dt>Plan start</dt><dd>29 Jan 2026</dd><dt>Plan end</dt><dd>29 Jan 2027</dd><dt>Report prep opened</dt><dd>30 Jul 2026</dd><dt>Plan manager</dt><dd>Capital Guardians</dd></dl></div></div></div></div></div>`;},
+
+3:()=>{const cols=[['Prep window ahead','var(--line2)',CL.filter(c=>c.st==='later')],['Prep open','var(--accent)',[CL[2]]],['Due within 60 days','var(--warn)',[CL[0],CL[1]]],['Ready to write','var(--good)',[CL[3]]]];
+ return `<div class="l3"><div class="rail"><div class="lg"></div><span>${ic('home')}</span><span>${ic('people')}</span><span class="on">${ic('report')}</span><span>${ic('note')}</span></div>
+ <div class="main"><div class="hd"><div><div class="sm b mut" style="letter-spacing:.06em">SATURDAY 12 DECEMBER</div><h1>Report board</h1></div>
+   <div class="stats"><div><b class="num">8</b><span class="sm mut">Participants</span></div><div><b class="num" style="color:var(--crit)">3</b><span class="sm mut">Documents to chase</span></div><div><b class="num" style="color:var(--warn)">1</b><span class="sm mut">Budget off track</span></div></div>
+   <span class="btn" style="border-radius:10px">${ic('plus')}New case note</span></div>
+  <div class="board">${cols.map(([t,col,cs])=>`<div class="col"><div class="ch"><i style="background:${col}"></i>${t}<small>${cs.length}</small></div>
+   ${cs.map(c=>`<div class="kc"><div class="top"><span class="av">${c.i}</span><div class="grow"><div class="b">${c.n}</div><div class="sm mut num">${c.date} · ${c.end} d</div></div></div>
+    ${c.st==='later'?pips(c):`<div class="dl">${c.docs.map(d=>`<span><i class="${d[0]}"></i>${d[1]}${d[0]==='req'?' · requested':d[0]==='old'?' · out of date':d[0]==='miss'?' · missing':''}</span>`).join('')}</div>`}
+    <div>${fund(c)}<div class="sm mut num" style="margin-top:6px">${c.left} of SC budget left</div></div>
+    ${t==='Ready to write'?'<span class="btn s" style="align-self:flex-start;border-radius:8px">Draft report</span>':''}</div>`).join('')}</div>`).join('')}</div></div>
+  <div class="dock"><span class="btn">${ic('play')}Start check-in</span></div></div>`;},
+
+4:()=>`<div class="l4"><div class="left"><div class="brand"><i></i>Caseload desk</div>
+  <div class="date">Saturday 12 December</div><h1>Ready for your next check-in.</h1>
+  <div class="clock">00:00</div><div class="pick"><span>Amara Okafor ▾</span><span>Phone call ▾</span></div>
+  <div class="go">${ic('play')}Start check-in</div>
+  <div class="mini"><div><b class="num">8</b><span>Participants</span></div><div><b class="num">4</b><span>Reports in prep</span></div><div><b class="num">1.7 h</b><span>Logged this week</span></div></div></div>
+ <div class="right"><div class="tabs"><span class="on">Today</span><span>Participants</span><span>Progress reports</span><span>Case notes</span><span style="margin-left:auto">${ic('search')}</span></div>
+  <div><div class="grp">Do now <b>3</b></div>${CHASE.map(t=>`<div class="task"><i class="cb"></i><div class="grow"><div class="b">Request ${t[0]}</div><div class="sm mut">${t[1]} · ${t[2]}</div></div><span class="chip ${t[3]}">${t[4]}</span><span class="btn s">Request</span></div>`).join('')}</div>
+  <div><div class="grp">Reports coming up <b>4</b></div><div class="two">${CL.slice(0,4).map(c=>`<div class="task" style="margin:0">${ring(c.docs.filter(d=>d[0]==='ok').length/c.docs.length)}<div class="grow"><div class="b">${c.n}</div><div class="sm mut num">Plan ends ${c.date}</div></div><span class="chip ${c.st==='due'?'warn':'info'}">${c.end} d</span></div>`).join('')}</div></div>
+  <div><div class="grp">Budget watch <b>1</b></div><div class="task"><span class="av">TW</span><div class="grow"><div class="b">Tomasz Wieczorek</div><div class="sm mut num">92% of SC budget used, 69% of plan elapsed · 7.7 h left</div></div><div style="width:200px">${fund(CL[2])}</div><span class="chip crit">Running ahead</span></div></div>
+  <div><div class="grp">Recent case notes</div><div class="two" style="grid-template-columns:repeat(3,1fr)">${NOTES.map(n=>`<div class="task" style="margin:0"><span class="av">${n[1]}</span><div class="grow"><div class="b" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n[0]}</div><div class="sm mut">${n[2]} · ${n[3]}</div></div></div>`).join('')}</div></div>
+ </div></div>`};
+document.getElementById('root').innerHTML=V[L]();
+</script>
+</body>
+</html>

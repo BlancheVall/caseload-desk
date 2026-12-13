@@ -1,0 +1,67 @@
+{
+  "name": "caseload-desk",
+  "productName": "Caseload Desk",
+  "version": "0.1.0",
+  "description": "Desktop workbench for NDIS support coordinators",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "dist": "electron-builder",
+    "bench": "electron . --bench"
+  },
+  "build": {
+    "appId": "com.caseloaddesk.app",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "renderer/**",
+      "!node_modules/onnxruntime-web/**",
+      "!node_modules/pdf-parse/test/**",
+      "!node_modules/pdf-parse/lib/pdf.js/v1.9.426/**",
+      "!node_modules/pdf-parse/lib/pdf.js/v1.10.88/**",
+      "!node_modules/pdf-parse/lib/pdf.js/v2.0.550/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "files": [
+        "!node_modules/onnxruntime-node/bin/**/linux/**",
+        "!node_modules/onnxruntime-node/bin/**/darwin/**",
+        "!node_modules/onnxruntime-node/bin/**/win32/arm64/**"
+      ]
+    },
+    "mac": {
+      "target": "dmg",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Caseload Desk turns your check-in speech into notes."
+      },
+      "files": [
+        "!node_modules/onnxruntime-node/bin/**/linux/**",
+        "!node_modules/onnxruntime-node/bin/**/win32/**"
+      ]
+    },
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@huggingface/transformers": "^4.3.2",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.13.1",
+    "pdf-parse": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
